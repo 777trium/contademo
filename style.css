@@ -1,0 +1,161 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #002366; /* Azul Imperial */
+    color: #e0e0e0;
+    margin: 0;
+    padding: 20px;
+}
+
+.game-container {
+    text-align: center;
+    background-color: #001a4d; /* Tom mais escuro de azul imperial */
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    border: 2px solid #ffcc00; /* Dourado para destacar */
+
+    /* Alterações para o formato de celular na vertical */
+    max-width: 380px; /* Largura máxima para celulares */
+    width: 90%; /* Ocupa 90% da largura da tela */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    color: #ffcc00;
+    margin-bottom: 20px;
+    font-size: 1.8em; /* Fonte do nome do jogo diminuída */
+}
+
+.slot-machine {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px; /* Reduzido o espaçamento */
+    margin-bottom: 20px;
+}
+
+.slot-reel {
+    width: 100px;
+    height: 100px;
+    background-color: #002366;
+    border: 2px solid #ffcc00;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+@keyframes blinking {
+    0% { opacity: 0.2; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.2; transform: scale(0.9); }
+}
+
+.blinking-icon {
+    animation: blinking 0.3s infinite;
+}
+
+.winning-icon {
+    animation: pulse 1s infinite;
+    background-color: #ffcc00;
+    color: #002366;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 204, 0, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px; /* Reduzido o espaçamento */
+    width: 100%;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%; /* Ajustado para preencher a largura */
+}
+
+.info span {
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.bet-controls, .round-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Reduzido o espaçamento */
+}
+
+.bet-button, #spin-button, #start-button, #mute-button, #stop-button {
+    background-color: #ffcc00;
+    color: #002366;
+    border: none;
+    padding: 8px 16px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#mute-button {
+    padding: 8px 12px;
+}
+
+.bet-button:hover, #spin-button:hover, #start-button:hover, #mute-button:hover, #stop-button:hover {
+    background-color: #ffde57;
+    transform: translateY(-2px);
+}
+
+.bet-button.active {
+    background-color: #e74c3c;
+    color: white;
+}
+
+#custom-bet, #num-rounds {
+    width: 80px;
+    padding: 8px;
+    font-size: 0.9em;
+    border-radius: 5px;
+    border: 1px solid #ffcc00;
+    background-color: #001a4d;
+    color: #ffffff;
+}
+
+#spin-button:disabled, #start-button:disabled, #stop-button:disabled {
+    background-color: #a0a0a0;
+    color: #555555;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    min-height: 25px;
+    font-weight: bold;
+}
+
+.win {
+    color: #32cd32;
+}
+
+.lose {
+    color: #ff6347;
+}
